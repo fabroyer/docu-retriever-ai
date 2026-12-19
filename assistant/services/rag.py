@@ -1,6 +1,6 @@
 """
 RAG service.
-Generates answers based on retrieved documents chunks.
+Generates answers based on retrieved document chunks.
 """
 
 from operator import itemgetter
@@ -39,15 +39,16 @@ def format_docs(documents):
 # Retrieve relevant document chunks
 retriever = get_retriever()
 
+# Bring all components together.
 rag_chain = (
     {
-        "context": itemgetter("question") | retriever | format_docs,
+        "context": itemgetter("question") | retriever | format_docs, # Provides one context from retrieved chunks.
         "question": itemgetter("question"),
         "chat_history": itemgetter("chat_history"),
     }
     | prompt
     | llm
-    | StrOutputParser()
+    | StrOutputParser() # Convert the AIMessage answer into a string.
 )
 
 def ask_question(question: str, chat_history: str = ""):

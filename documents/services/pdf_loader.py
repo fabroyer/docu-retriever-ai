@@ -4,7 +4,11 @@ from langchain_core.documents import Document
 def load_pdf(file_path: str) -> list[Document]:
     """Loads PDF documents and extract their content.
     Args:
+        file_path (str): Path to the PDF file.
+    Returns:
+        list[Document]: List of Document objects, one for each page.
         """
+
     loader = PyPDFLoader(file_path)
 
     try:

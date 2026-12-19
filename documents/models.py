@@ -7,7 +7,10 @@ class Document(models.Model):
     """
 
     class Status(models.TextChoices):
-        """Track the document's processing status."""
+        """
+        Track the document's processing status.
+        For each status the first value is saved in the database and the second one is the label.
+        """
         UPLOADED = "uploaded", "Uploaded"
         PROCESSING = "processing", "Processing"
         INDEXED = "indexed", "Indexed"

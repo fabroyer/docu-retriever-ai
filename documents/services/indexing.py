@@ -3,7 +3,6 @@ Document indexing service.
 This module splits PDF documents into chunks, generates embeddings and stores them in ChromaDB.
 """
 
-import os
 from dotenv import load_dotenv
 from pathlib import Path
 from langchain_openai.embeddings import OpenAIEmbeddings
@@ -14,8 +13,11 @@ from langchain_chroma import Chroma
 load_dotenv()
 
 # ChromaDB configuration
+# __file__: path of the current file, resolve(): converts into an absolute path, parents[2] reach the project root.
 BASE_DIR = Path(__file__).resolve().parents[2]
+# Directory where ChromaDB stores its persistent data.
 PERSIST_DIRECTORY = str(BASE_DIR / "chroma_db")
+# Name of the collection used to store chunks and embeddings.
 COLLECTION_NAME = "documents"
 
 # Initialize the embedding model
@@ -28,9 +30,8 @@ text_splitter = RecursiveCharacterTextSplitter(
 )
 
 def index(pages):
-    """Split pages into chunks and stores them in ChromaDB."""
+    """Split pages into chunks and store them in ChromaDB."""
 
-    # Split documents into chunks
     chunks = text_splitter.split_documents(pages)
 
     # Store chunks and embeddings into ChromaDB

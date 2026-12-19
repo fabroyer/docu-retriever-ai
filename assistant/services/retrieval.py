@@ -30,15 +30,17 @@ def get_retriever():
     )
 
     # Retrieve documents for BM25
-    # Second "document" is the key for the dictionnary created by .get with document's text inside
-    # We have a list of textual content
+    # Second "document" is the key for the dictionary created by .get with document's text inside
+    # We have a list of textual content for BM25
     document_texts = vector_store.get(include=["documents"])["documents"]
 
+    # mmr selects 5 diverse chunks from the 15 candidates.
     vector_retriever = vector_store.as_retriever(
         search_type="mmr",
         search_kwargs={"k": 5, "fetch_k": 15}
     )
 
+    # Retrieve chunks by keywords from the indexed text.
     bm25_retriever = BM25Retriever.from_texts(
         document_texts,
         k=5

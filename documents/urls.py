@@ -1,10 +1,10 @@
 from django.urls import path
-from .views import DocumentListCreateAPIVIew
+from .views import DocumentListCreateAPIView
 
 urlpatterns = [
     path(
-        '',
-        DocumentListCreateAPIVIew.as_view(),
+        '', # The URL prefix is defined in the main urls.py file
+        DocumentListCreateAPIView.as_view(), # Convert the view into a function
         name='document_list_create',
     ),
 ]
